@@ -1,0 +1,42 @@
+<div
+  class="crypto-card"
+  [class.alert]="isAboveThreshold"
+  [appHighlightChange]="asset.price">
+
+  <div class="header">
+    <h3>{{ asset.symbol }}</h3>
+    <span>{{ asset.name }}</span>
+  </div>
+
+  <div class="price">
+    <span class="value">{{ asset.price | number:'1.2-2' }} USD</span>
+
+    <span
+      class="change"
+      [class.positive]="asset.changePercent >= 0"
+      [class.negative]="asset.changePercent < 0">
+      {{ asset.changePercent | number:'1.2-2' }} %
+    </span>
+  </div>
+
+  <!--  Input para umbral individual -->
+  <div class="threshold-input">
+    <label>Umbral:</label>
+    <input
+      type="number"
+      [value]="alertThreshold ?? ''"
+      (input)="onThresholdInput($event)"
+      placeholder="Ej: 60000" />
+  </div>
+
+  <!--  Mensaje si supera su propio umbral -->
+  <div class="alert-badge" *ngIf="isAboveThreshold">
+    Umbral superado
+  </div>
+
+</div>
+
+
+
+
+

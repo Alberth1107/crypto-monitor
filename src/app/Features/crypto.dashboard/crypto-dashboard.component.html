@@ -1,0 +1,86 @@
+<div class="dashboard-container">
+
+  <header class="header">
+    <h1>InfoCrypto Monitor</h1>
+    <button class="back-btn" routerLink="/">Inicio</button>
+  </header>
+
+  <!--  Selector de criptomonedas para el gráfico -->
+  <select (change)="setSelectedSymbol($event)">
+    <option value="BTC">Bitcoin (BTC)</option>
+    <option value="ETH">Ethereum (ETH)</option>
+    <option value="XRP">XRP</option>
+    <option value="LTC">Litecoin (LTC)</option>
+    <option value="ADA">Cardano (ADA)</option>
+  </select>
+
+  <h2 class="section-title">Gráfico del mercado</h2>
+
+  <!--  Gráfico con historial real -->
+  <app-price-chart
+    [prices]="selectedPriceList()"
+    [timestamps]="selectedTimestamps()">
+  </app-price-chart>
+
+  <section class="stats">
+    <div class="stat-card">
+      <h3>Promedio simple</h3>
+      <p>{{ averagePrice() | number:'1.2-2' }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Promedio (Worker)</h3>
+      <p>{{ averagePriceWorker() | number:'1.2-2' }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Media móvil (Worker)</h3>
+      <p>{{ movingAverageWorker() | number:'1.2-2' }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Volatilidad (Worker)</h3>
+      <p>{{ volatilityWorker() | number:'1.4-4' }}</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">Mercado en tiempo real</h2>
+
+  <!--  Lista de tarjetas -->
+  <div class="list">
+    @for (asset of rawPrices(); track asset.id) {
+
+      <!--  Cada tarjeta recibe su propio umbral -->
+      <app-crypto-card
+        [asset]="asset"
+        [alertThreshold]="alertThresholds()[asset.symbol]"
+        (thresholdChange)="updateThreshold(asset.symbol, $event)">
+      </app-crypto-card>
+
+    }
+  </div>
+
+</div>
+<!-- Footer institucional UNETI -->
+<footer class="credits">
+  <img src="assets/uneti/uneti-logo.png" alt="Logo UNETI" class="uneti-logo" />
+
+  <p class="uneti-name">
+    <strong>Universidad Nacional de las Telecomunicaciones y la Informática</strong>
+  </p>
+
+  <p class="uneti-siglas">UNETI</p>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,59 @@
+/* ================================
+   Banner Académico 
+   ================================ */
+
+.signature-banner {
+  width: 100%;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Fondo elegante tipo glassmorphism */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+  /* Animación suave de entrada */
+  animation: fadeInDown 1.2s ease-out;
+}
+
+.signature-content {
+  text-align: center;
+  color: #eaeaea;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+.signature-content .title {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #4fc3f7;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(79, 195, 247, 0.4);
+}
+
+.signature-content p {
+  margin: 4px 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.signature-content strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Animación */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

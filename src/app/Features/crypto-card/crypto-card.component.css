@@ -1,0 +1,45 @@
+.crypto-card {
+  background: #111827;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 10px 0;
+  color: #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.crypto-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+.crypto-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.change {
+  font-size: 1rem;
+  font-weight: bold;
+}
+.crypto-card.alert {
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+  border: 1px solid #ff4d4d;
+}
+
+.alert-badge {
+  margin-top: 8px;
+  padding: 4px 8px;
+  background-color: #ff4d4d;
+  color: #fff;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+

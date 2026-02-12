@@ -1,0 +1,45 @@
+.home-container {
+  height: 100vh;
+  width: 100%;
+  background-image: url('https://images.unsplash.com/photo-1642790106118-3a2e7e66c1a3');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  color: white;
+  backdrop-filter: blur(4px);
+}
+
+h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+  color: #00d1ff;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #00d1ff;
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #00a8cc;
+}
